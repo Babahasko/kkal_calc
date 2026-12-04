@@ -47,7 +47,11 @@ func main() {
 		fmt.Printf("Возраст: %d\n",human.Age)
 	}
 	
-	fmt.Println("Базовый расход по формуле Харриса-Бенедикта:")
-	fmt.Printf("%.2f\n", calc.HarrisBenedict(human))
-	// Тут будут ещё формулы
+	fmt.Println("Базовый расход по формулам:")
+
+	for _, formula := range calc.BMFormulas {
+		name := formula.Name
+		result := formula.Formula(human)
+		fmt.Printf("%s: %.2f ккал\n", name, result)
+	}
 }
