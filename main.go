@@ -3,25 +3,15 @@ package main
 import (
 	"fmt"
 	"log"
+
+	"github.com/Babahasko/kkal_calc/internal/calc"
+	"github.com/Babahasko/kkal_calc/internal/person"
 )
 
-type GenderType string
 
-const (
-	Male GenderType = "male"
-	Female GenderType = "female"
-)
-type Person struct {
-	Gender GenderType
-	Activity float64
-	Weight float64
-	WeightWithoutFat float64
-	Height float64
-	Age int
-}
 
 func main() {
-	human := Person{}
+	human := person.Person{}
 	var inputGender string
 	fmt.Print("Ваш пол (м/ж): ")
 	n, err := fmt.Scan(&inputGender)
@@ -36,9 +26,9 @@ func main() {
 
 	switch inputGender {
 	case "м":
-		human.Gender = Male
+		human.Gender = person.Male
 	case "ж":
-		human.Gender = Female
+		human.Gender = person.Female
 	default:
 		log.Fatal("Invalid gender")
 	}
@@ -64,5 +54,8 @@ func main() {
 	fmt.Print("Введите ваш возраст(полных лет): ")
 	fmt.Scan(&human.Age)
 
-	fmt.Println(human)
+	fmt.Println("Базовый расход по формуле Харриса-Бенедикта:")
+	fmt.Printf("%.2f\n", calc.HarrisBenedict(human))
+
+	// Тут будут ещё формулы
 }
