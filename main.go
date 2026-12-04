@@ -1,61 +1,53 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"log"
+	"os"
 
 	"github.com/Babahasko/kkal_calc/internal/calc"
+	"github.com/Babahasko/kkal_calc/internal/input"
 	"github.com/Babahasko/kkal_calc/internal/person"
+	"github.com/Babahasko/kkal_calc/internal/storage"
 )
 
 
+const filename = "person.json"
 
 func main() {
-	human := person.Person{}
-	var inputGender string
-	fmt.Print("Ваш пол (м/ж): ")
-	n, err := fmt.Scan(&inputGender)
-	
-	if n > 1 {
-		log.Fatal("Too Many Values")
-	}
+	var human person.Person
+
+	human, err := storage.LoadPerson(filename)
 
 	if err != nil {
-		log.Fatal(err)
-	}
+		if !errors.Is(err, os.ErrNotExist) {
+			log.Fatal(err)
+		}
 
-	switch inputGender {
-	case "м":
-		human.Gender = person.Male
-	case "ж":
-		human.Gender = person.Female
-	default:
-		log.Fatal("Invalid gender")
+		fmt.Println("Данные не найдены. Необходимо заполнить профиль.")
+
+		human, err = input.ReadPerson()
+		if err != nil {
+			log.Fatal(err)
+		}
+
+		if err := storage.SavePerson(human, filename); err != nil {
+			log.Fatal(err)
+		}
+
+		fmt.Println("Данные успешно сохранены!")
+	} else {
+		fmt.Println("Данные успешно загружены!")
+		fmt.Printf("Пол: %v\n", human.Gender)
+		fmt.Printf("Активность: %.2f\n",human.Activity)
+		fmt.Printf("Вес: %.2f\n",human.Weight)
+		fmt.Printf("Вес без жира: %.2f\n",human.WeightWithoutFat)
+		fmt.Printf("Рост: %.2f\n",human.Height)
+		fmt.Printf("Возраст: %d\n",human.Age)
 	}
 	
-	fmt.Println("Выберите уровень физической активности:")
-	fmt.Println("1.4 - Сидячий образ жизни")
-	fmt.Println("1.6 - Низкая активность")
-	fmt.Println("1.9 - Средняя активность")
-	fmt.Println("2.2 - Тяжелый физический труд")
-
-	fmt.Print("Введите коэффициент: ")
-	fmt.Scan(&human.Activity)
-
-	fmt.Print("Введи ваш вес, кг: ")
-	fmt.Scan(&human.Weight)
-
-	fmt.Print("Введите ваш вес без жира, кг: ")
-	fmt.Scan(&human.WeightWithoutFat)
-
-	fmt.Print("Введите ваш рост, см: ")
-	fmt.Scan(&human.Height)
-
-	fmt.Print("Введите ваш возраст(полных лет): ")
-	fmt.Scan(&human.Age)
-
 	fmt.Println("Базовый расход по формуле Харриса-Бенедикта:")
 	fmt.Printf("%.2f\n", calc.HarrisBenedict(human))
-
 	// Тут будут ещё формулы
 }
