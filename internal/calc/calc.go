@@ -9,28 +9,34 @@ type BM float64
 
 type BMFormula struct {
 	Name string
+	Description string
 	Formula func(p person.Person) BM
 }
 
 var BMFormulas = []BMFormula{
 	{
 		Name: "Харрисса - Бенедикта",
+		Description: "Уравнение разработали в 1919 году, оно учитывает рост, вес, возраст и пол, а также коэффициент физической активности",
 		Formula: HarrisBenedict,
 	},
 	{
 		Name: "Мифлина - Сан Жерон",
+		Description: "Относительно новая формула, которую вывели в 2005 году.",
 		Formula: MifflinSanJeron,
 	},
 	{
 		Name: "Кетча - Макардла",
+		Description: "Не учитывает пол, вес и рост человека, но в расчет принимается жировая масса тела.",
 		Formula: KetchMakardla,
 	},
 	{
 		Name: "Тома Венуто",
+		Description: "Разработал формулу бодибилдер Том Венуто, поэтому считается, что она особенно популярна среди спортсменов.",
 		Formula: TomVenuto,
 	},
 	{
 		Name: "Брин",
+		Description: "Ютубер, который особо не парится. Для похудения дифицит сами создаем. Корректируя раз в неделю.",
 		Formula: Brin,
 	},
 
