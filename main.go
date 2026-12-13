@@ -45,6 +45,7 @@ func main() {
 		fmt.Printf("Вес без жира: %.2f\n",human.WeightWithoutFat)
 		fmt.Printf("Рост: %.2f\n",human.Height)
 		fmt.Printf("Возраст: %d\n",human.Age)
+		fmt.Println()
 	}
 	
 	fmt.Println("Базовый расход по формулам")
@@ -53,6 +54,6 @@ func main() {
 		result := formula.Formula(human)
 		fmt.Printf("%s:\n%s\n", formula.Name, formula.Description)
 		fmt.Printf("%.2f ккал\n", result)
-		
+		fmt.Println()
 	}
 }
